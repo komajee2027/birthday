@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Happy Birthday</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%237CA3E9'/><rect x='6.5' y='6' width='3' height='7' rx='1.2' fill='%23fff'/><ellipse cx='8' cy='4.4' rx='1.4' ry='2' fill='%23F5A63B'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="disco-stage" id="discoStage" aria-hidden="true">
+    <div class="disco-backdrop"></div>
+    <div class="disco-beams">
+      <div class="disco-beam b1"></div>
+      <div class="disco-beam b2"></div>
+      <div class="disco-beam b3"></div>
+      <div class="disco-beam b4"></div>
+    </div>
+    <div class="disco-spots" id="discoSpots"></div>
+    <div class="disco-rig" id="discoRig">
+      <div class="disco-cord"></div>
+      <div class="disco-ball" id="discoBall"></div>
+    </div>
+  </div>
+  <svg class="layer" id="decor" viewBox="0 0 800 1000" aria-hidden="true"></svg>
+
+  <header class="title">
+    <span class="accent accent-l" id="accentL" aria-hidden="true"></span>
+    <div class="t-line t1">Happy</div>
+    <div class="t-line t2">Birthday</div>
+    <span class="accent accent-r" id="accentR" aria-hidden="true"></span>
+    <svg class="title-heart" viewBox="-10 -10 20 19" aria-hidden="true">
+      <path d="M0 6 C -8.2 -1.2 -6.8 -9.4 0 -4.9 C 6.8 -9.4 8.2 -1.2 0 6 Z" fill="#fff"/>
+    </svg>
+  </header>
+
+  <svg class="layer" id="scene" viewBox="0 0 800 1000"></svg>
+
+  <div class="cake-showcase" id="cakeShowcase" aria-hidden="true">
+    <div class="showcase-card" id="showcaseCard">
+      <svg id="showcaseSvg" viewBox="0 0 800 1000"></svg>
+    </div>
+    <div class="showcase-tag" id="showcaseTag"></div>
+  </div>
+
+  <div class="candle-vignette" id="candleVignette" aria-hidden="true"></div>
+
+  <div class="count-overlay" id="countOverlay">
+    <div class="count-badge">
+      <svg class="count-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="cr-track" cx="60" cy="60" r="50"/>
+        <circle class="cr-prog" id="countProg" cx="60" cy="60" r="50"/>
+      </svg>
+      <div class="count-number" id="countNumber"></div>
+    </div>
+    <div class="count-sub" id="countSub"></div>
+  </div>
+
+  <div class="wind-layer" id="windLayer" aria-hidden="true"></div>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <div class="letter-veil" id="letterVeil" aria-hidden="true"></div>
+</main>
+
+<div class="controls" id="controls">
+  <button class="pill" id="lightPill" type="button">Light the candles</button>
+  <button class="pill pill-accent" id="cutPill" type="button" style="display:none">Cut the cake</button>
+</div>
+
+<!-- quiet corner controls: sound lives on the right, the letters &amp; audio
+     spot on the left stays tiny and half-faded (a little secret between the site and Komal) -->
+<button class="corner-btn" id="soundBtn" type="button" aria-label="Sound"></button>
+<button class="corner-btn" id="musicBtn" type="button" aria-label="Music"></button>
+<div class="music-pop" id="musicPop" aria-hidden="true">
+  <div class="mu-head">
+    <div class="mu-title">Music</div>
+    <div class="mu-sub" id="muSub"></div>
+  </div>
+  <div class="mu-list" id="muList"></div>
+  <input type="file" id="muAddFile" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav" hidden>
+  <div class="mu-foot">every page keeps its own tune &middot; it plays for as long as you stay</div>
+</div>
+<button class="corner-btn corner-secret" id="masterBtn" type="button" aria-label="Letters and audio">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="#FFFFFF" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+    <circle cx="18.4" cy="6.6" r="4.6" fill="#E8504B" stroke="#FFF6E8" stroke-width="1.1"/>
+    <path fill="#FFFFFF" d="M18.4 9c-1.62-1.18-2.56-1.99-2.56-3.05 0-.77.6-1.37 1.37-1.37.47 0 .92.24 1.19.6.27-.36.72-.6 1.19-.6.77 0 1.37.6 1.37 1.37 0 1.06-.94 1.87-2.56 3.05z"/>
+  </svg>
+</button>
+
+<div class="party-banner" id="partyBanner" aria-hidden="true"></div>
+
+<div class="party-panel" id="partyPanel">
+  <div class="pp-step" id="ppStepCut">
+    <div class="pp-label">How many pieces?</div>
+    <div class="pp-stepper">
+      <button class="pp-btn" id="pcMinus" type="button" aria-label="Fewer pieces">&minus;</button>
+      <div class="pp-count" id="pcCount">6</div>
+      <button class="pp-btn" id="pcPlus" type="button" aria-label="More pieces">+</button>
+    </div>
+    <button class="start-btn" id="sliceBtn" type="button">Slice the cake</button>
+  </div>
+  <div class="pp-step" id="ppStepFeed" hidden>
+    <div class="pp-label">A piece for someone special?</div>
+    <button class="start-btn" id="feedKomalBtn" type="button">Feed Komal a piece</button>
+  </div>
+</div>
+
+<div class="voice-note" id="voiceNote">
+  <div class="vn-avatar" id="vnAvatar"></div>
+  <div class="vn-body">
+    <div class="vn-name">Komal <span class="vn-sub">&middot; voice note</span></div>
+    <div class="vn-row">
+      <button class="vn-play" id="vnPlay" type="button" aria-label="Play Komal's voice note"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="vn-wave" id="vnWave"></div>
+      <span class="vn-time" id="vnTime">--:--</span>
+    </div>
+  </div>
+</div>
+
+<div class="blackout" id="blackout" aria-hidden="true"></div>
+
+<div class="drive-layer" id="driveLayer" aria-hidden="true">
+  <svg id="driveSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="drive-confetti" id="driveConfetti" aria-hidden="true"></div>
+  <div class="drive-hint" id="driveHint">GAS (&uarr;) drive &middot; REV (&darr;) back up &middot; steer &larr; &rarr; or the wheel &middot; BRAKE (x) &middot; BEEP! (space)</div>
+  <div class="drive-gauge" id="driveGauge" aria-hidden="true"></div>
+  <div class="drive-wheel-wrap" id="driveWheelWrap">
+    <svg id="driveWheel" viewBox="0 0 120 120" aria-hidden="true"></svg>
+    <div class="dw-zone dw-left" id="dwLeft" aria-label="Steer left"></div>
+    <div class="dw-zone dw-right" id="dwRight" aria-label="Steer right"></div>
+  </div>
+  <button class="drive-horn" id="driveHorn" type="button" aria-label="Beep the horn">BEEP!</button>
+  <div class="drive-pedals">
+    <button class="drive-pedal pedal-brake" id="pedalBrake" type="button" aria-label="Brake">BRAKE</button>
+    <button class="drive-pedal pedal-rev" id="pedalRev" type="button" aria-label="Reverse">REV</button>
+    <button class="drive-pedal pedal-gas" id="pedalGas" type="button" aria-label="Accelerate">GAS</button>
+  </div>
+  <button class="pencil-btn" id="pencilBtn" type="button" aria-label="Edit the 5 reasons">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+  </button>
+  <div class="reasons-editor" id="reasonsEditor" role="dialog" aria-label="Edit the 5 reasons I love you">
+    <div class="re-card">
+      <div class="re-head">
+        <div class="re-title">5 reasons I love you</div>
+        <div class="re-sub">edit any of them &mdash; they&rsquo;ll appear on the flyers along the drive</div>
+      </div>
+      <div class="re-list" id="reList"></div>
+      <div class="re-actions">
+        <button class="start-btn" id="reSave" type="button">Save</button>
+        <button class="start-ghost" id="reCancel" type="button">Cancel</button>
+        <button class="re-reset" id="reReset" type="button">reset to sample</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ck-prompt" id="ckPrompt" role="dialog" aria-label="Baking guidance">
+  <div class="ckp-card">
+    <div class="ckp-avatar" id="ckpAv" aria-hidden="true"></div>
+    <div class="ckp-name" id="ckpName">Komal</div>
+    <div class="ckp-text" id="ckpText"></div>
+    <div class="ckp-sub" id="ckpSub"></div>
+    <div class="ckp-row">
+      <button class="start-btn" id="ckpBtn" type="button" style="display:none">Go</button>
+      <div class="ckp-swatches" id="ckpSwatches">
+        <button class="ck-swatch sw-pink sel" data-ic="pink" type="button" aria-label="Pink icing"></button>
+        <button class="ck-swatch sw-cream" data-ic="cream" type="button" aria-label="Cream icing"></button>
+        <button class="ck-swatch sw-choc" data-ic="choc" type="button" aria-label="Chocolate icing"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cookie-layer" id="cookieLayer" aria-hidden="true">
+  <svg id="cookieSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="drive-confetti" id="ckConfetti" aria-hidden="true"></div>
+  <button class="pencil-btn" id="ckPencilBtn" type="button" aria-label="Write your own cookie message">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+  </button>
+  <div class="reasons-editor" id="ckMsgEditor" role="dialog" aria-label="Write the message on the cookie">
+    <div class="re-card">
+      <div class="re-head">
+        <div class="re-title">Write on the cookie</div>
+        <div class="re-sub">Komal pipes your words in icing &mdash; Dipanshu reads it before his bite</div>
+      </div>
+      <div class="re-list">
+        <div class="re-row">
+          <textarea id="ckMsgText" rows="2" maxlength="60" aria-label="Cookie message"></textarea>
+        </div>
+      </div>
+      <div class="re-actions">
+        <button class="start-btn" id="ckMsgSave" type="button">Save</button>
+        <button class="start-ghost" id="ckMsgCancel" type="button">Cancel</button>
+        <button class="re-reset" id="ckMsgReset" type="button">reset to sample</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="award-layer" id="awardLayer" aria-hidden="true">
+  <svg id="awardSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="drive-confetti" id="awConfetti" aria-hidden="true"></div>
+  <button class="pencil-btn" id="awPencilBtn" type="button" aria-label="Rewrite Coco's letter">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+  </button>
+  <div class="reasons-editor" id="awLetterEditor" role="dialog" aria-label="Rewrite Coco's letter">
+    <div class="re-card">
+      <div class="re-head">
+        <div class="re-title">Coco's letter &mdash; the real one</div>
+        <div class="re-sub">write everything Coco wants to say &mdash; it shows up when you translate the woofs</div>
+      </div>
+      <div class="re-list">
+        <div class="re-row">
+          <textarea id="awLetterText" rows="7" aria-label="Coco's translated letter"></textarea>
+        </div>
+      </div>
+      <div class="re-actions">
+        <button class="start-btn" id="awLetterSave" type="button">Save</button>
+        <button class="start-ghost" id="awLetterCancel" type="button">Cancel</button>
+        <button class="re-reset" id="awLetterReset" type="button">reset to sample</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- the last page: a hand-drawn search for the definition of love -->
+<div class="love-layer" id="loveLayer" aria-hidden="true">
+  <div class="gg-page">
+    <div class="gg-top">
+      <span class="gg-grid" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><g fill="#5F6368"><circle cx="3" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="17" cy="3" r="1.7"/><circle cx="3" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="17" cy="10" r="1.7"/><circle cx="3" cy="17" r="1.7"/><circle cx="10" cy="17" r="1.7"/><circle cx="17" cy="17" r="1.7"/></g></svg>
+      </span>
+      <div class="gg-logo" aria-hidden="true"><span class="l-b">G</span><span class="l-r">o</span><span class="l-y">o</span><span class="l-b">g</span><span class="l-g">l</span><span class="l-r">e</span></div>
+      <span class="gg-avatar" id="ggAvatar" aria-hidden="true"></span>
+    </div>
+    <div class="gg-search" id="ggSearch" role="search" aria-label="Search for the definition of love">
+      <svg class="gg-mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="#9AA0A6" stroke-width="2.3"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#4285F4" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <div class="gg-q"><span id="ggQuery"></span><span class="gg-caret" id="ggCaret" aria-hidden="true"></span></div>
+      <svg class="gg-mic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>
+      <svg class="gg-cam" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9AA0A6" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+    </div>
+    <div class="gg-tabs" id="ggTabs" aria-hidden="true">
+      <span>ALL</span><span class="sel">IMAGES</span><span>VIDEO</span><span>SHOPPING</span><span>BOOKS</span><span>MORE</span>
+    </div>
+    <div class="gg-results">
+      <div class="gg-card" id="ggCard1"><div class="gg-pic p-blue" id="ggPic1"></div></div>
+      <div class="gg-card" id="ggCard2"><div class="gg-pic p-pink" id="ggPic2"></div></div>
+      <div class="gg-card" id="ggCard3"><div class="gg-pic p-cream" id="ggPic3"></div></div>
+    </div>
+    <div class="gg-caption" id="ggCaption"><span>Love means you&hellip; <b>just you</b></span><svg class="gg-heart" viewBox="-10 -10 20 19" aria-hidden="true"><path d="M0 6 C -8.2 -1.2 -6.8 -9.4 0 -4.9 C 6.8 -9.4 8.2 -1.2 0 6 Z" fill="#EA4335"/></svg></div>
+  </div>
+  <div class="drive-confetti" id="ggConfetti" aria-hidden="true"></div>
+</div>
+
+<!-- the very last page: Komal's yellow collage poster -->
+<div class="yellow-layer" id="yellowLayer" aria-hidden="true">
+  <svg id="yellowSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="drive-confetti" id="ylConfetti" aria-hidden="true"></div>
+</div>
+
+<div class="reasons-editor master-editor" id="masterEditor" role="dialog" aria-label="Replace all letters and audio">
+  <div class="re-card">
+    <div class="re-head">
+      <div class="re-title">Letters &amp; audio</div>
+      <div class="re-sub">swap every letter and the voice note for your own words</div>
+    </div>
+    <div class="re-list me-list">
+      <div class="me-sec">
+        <div class="me-label">The letter inside the cake</div>
+        <textarea id="meLetter" rows="8" aria-label="Letter in the cake"></textarea>
+      </div>
+      <div class="me-sec">
+        <div class="me-label">Message piped on the big cookie</div>
+        <textarea id="meCookie" rows="2" maxlength="60" aria-label="Cookie message"></textarea>
+      </div>
+      <div class="me-sec">
+        <div class="me-label">Coco's letter &mdash; the translation</div>
+        <textarea id="meCoco" rows="6" aria-label="Coco's translated letter"></textarea>
+      </div>
+      <div class="me-sec">
+        <div class="me-label">The 5 reasons on the drive flyers</div>
+        <div id="meReasons"></div>
+      </div>
+      <div class="me-sec">
+        <div class="me-label">Komal's voice note</div>
+        <div class="me-voice-row">
+          <button class="start-btn" id="meVoicePick" type="button">Replace voice note</button>
+          <button class="re-reset" id="meVoiceReset" type="button">use the sample again</button>
+          <input type="file" id="meVoiceFile" accept="audio/*" hidden>
+        </div>
+        <div class="me-voice-status" id="meVoiceStatus"></div>
+      </div>
+    </div>
+    <div class="re-actions">
+      <button class="start-btn" id="meSave" type="button">Save all</button>
+      <button class="start-ghost" id="meCancel" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="drive-veil" id="driveVeil" aria-hidden="true"></div>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="start-half start-half-l" aria-hidden="true"><div class="start-half-inner" id="coverL"></div></div>
+  <div class="start-half start-half-r" aria-hidden="true"><div class="start-half-inner" id="coverR"></div></div>
+  <div class="start-actions">
+    <button class="start-btn" id="startLightBtn" type="button">Light the candles</button>
+    <button class="start-ghost" id="startLookBtn" type="button">Just look around</button>
+  </div>
+</div>
+
+<section class="countdown-gate" id="countdownGate" aria-label="Countdown to January 17, 2027">
+  <div class="cd-bg-dots" id="cdBgDots" aria-hidden="true"></div>
+  <button class="cd-skip-btn" id="skipCountdownBtn" type="button">Skip countdown &rarr;</button>
+
+  <div class="cd-stage">
+    <header class="cd-header">
+      <div class="cd-eyebrow">17 JANUARY 2027 &hearts; MY FAVOURITE DAY</div>
+      <h1 class="cd-title" id="cdHeadline">Counting every heartbeat until your day!</h1>
+      <div class="cd-timer" id="cdTimer" role="timer" aria-live="off">
+        <div class="cd-unit u-day"><span class="cd-val" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit u-hr"><span class="cd-val" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit u-min"><span class="cd-val" id="cdMins">00</span><span class="cd-lbl">Mins</span></div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-unit u-sec"><span class="cd-val" id="cdSecs">00</span><span class="cd-lbl">Secs</span></div>
+      </div>
+    </header>
+
+    <div class="cd-duo">
+      <div class="cd-cal-wrap">
+        <div class="cd-cal-paper" id="cdCalendar" aria-label="January 2027 calendar"></div>
+        <div class="cd-doodles" id="cdDoodles" aria-hidden="true"></div>
+      </div>
+      <div class="cd-hamster-side">
+        <div class="cd-hamster-bubble">almost time &hearts;</div>
+        <div class="cd-hamster-art" id="cdHamsterArt" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
